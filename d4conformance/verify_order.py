@@ -46,7 +46,8 @@ STEPS = (
     ("S2 anchor seal", "D4-A5-ANCHOR-SEAL-INVALID"),
     ("S3 chain-identifier binding", "D4-A6-CHAIN-BINDING-MISMATCH"),
     ("S4 predecessor continuity", "D4-A7-PREV-BROKEN"),
-    ("S5 anchor head present", "D4-A8-ANCHOR-HEAD-ABSENT"),
+    ("S5 anchored head present and indexing the last receipt",
+     "D4-A8-ANCHOR-HEAD-ABSENT / D4-A1-TAIL-TRUNCATED"),
     ("S6 anchor head digest equality", "D4-A2-HEAD-MISMATCH"),
 )
 
@@ -106,8 +107,16 @@ def verify(bundle):
         if b.get("prev") != a.get("digest"):
             return "UNTRUSTED", STEPS[3][0], STEPS[3][1]
 
-    if anchor is None:                                    # S5
-        return "INSUFFICIENT_EVIDENCE", STEPS[4][0], STEPS[4][1]
+    if anchor is None:                                    # S5 (a) presence
+        return "INSUFFICIENT_EVIDENCE", STEPS[4][0], "D4-A8-ANCHOR-HEAD-ABSENT"
+
+    if head["seq"] != receipts[-1]["seq"]:                # S5 (b) head indexes the store
+        # The draft's step 5 is "presence of the anchored head index". A head that claims a
+        # later final index than the store holds *is* the tail-truncation case: the index is
+        # present, but it does not index anything the store still has. Reading step 5 only as
+        # "is there a head" would let truncation through, which is why this check is here and
+        # why the case below exists.
+        return "UNTRUSTED", STEPS[4][0], "D4-A1-TAIL-TRUNCATED"
 
     if anchor.get("digest") != head["digest"] or anchor.get("seq") != head["seq"]:  # S6
         return "UNTRUSTED", STEPS[5][0], STEPS[5][1]
@@ -178,6 +187,13 @@ def case_head_digest_mismatch():
     return b
 
 
+def case_tail_truncated():
+    """Last receipt deleted, head left claiming the old final index: the truncation case."""
+    b = case_intact()
+    b["receipts"] = b["receipts"][:-1]
+    return b
+
+
 CASES = (
     ("intact bundle", case_intact, "TRUSTED", None, None),
     ("receipt seal broken AND a prev link broken", case_seal_and_link_both_broken,
@@ -189,7 +205,11 @@ CASES = (
     ("prev link broken, seal re-made", case_prev_broken_only,
      "UNTRUSTED", "S4 predecessor continuity", "D4-A7-PREV-BROKEN"),
     ("no off-store anchor", case_no_anchor,
-     "INSUFFICIENT_EVIDENCE", "S5 anchor head present", "D4-A8-ANCHOR-HEAD-ABSENT"),
+     "INSUFFICIENT_EVIDENCE", "S5 anchored head present and indexing the last receipt",
+     "D4-A8-ANCHOR-HEAD-ABSENT"),
+    ("last receipt deleted, head unchanged", case_tail_truncated,
+     "UNTRUSTED", "S5 anchored head present and indexing the last receipt",
+     "D4-A1-TAIL-TRUNCATED"),
     ("store older than the anchored head", case_head_digest_mismatch,
      "UNTRUSTED", "S6 anchor head digest equality", "D4-A2-HEAD-MISMATCH"),
 )
@@ -232,3 +252,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

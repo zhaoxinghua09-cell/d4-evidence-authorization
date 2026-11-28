@@ -54,8 +54,13 @@ older than its anchor" (S6) without parsing prose — those two demand different
 | S2 anchor seal | `D4-A5-ANCHOR-SEAL-INVALID` | the anchor's seal does not verify over the head it claims | refuse the anchor: the claim about the head was altered |
 | S3 chain binding | `D4-A6-CHAIN-BINDING-MISMATCH` | a receipt names a different chain id than the head | refuse the bundle: receipts from two sessions were spliced |
 | S4 predecessor continuity | `D4-A7-PREV-BROKEN` | a receipt's `prev` ≠ the previous receipt's digest | refuse: a receipt was removed or replaced mid-chain |
-| S5 anchor head present | `D4-A8-ANCHOR-HEAD-ABSENT` | no off-store anchor supplied at all | do not judge: missing evidence is not contradiction |
+| S5 anchored head present and indexing the last receipt | `D4-A8-ANCHOR-HEAD-ABSENT` / `D4-A1-TAIL-TRUNCATED` | no off-store anchor supplied at all / the head's final index is later than the store's last receipt | do not judge when the anchor is merely absent (missing evidence is not contradiction); refuse when the head indexes a receipt the store no longer holds |
 | S6 head digest equality | `D4-A2-HEAD-MISMATCH` | the anchored head ≠ the store's head | refuse: the whole store was rolled back |
+
+The draft's step names, in its own words: `signature_invalid`, `anchor_signature_invalid`,
+`record_from_other_chain`, `chain_link_broken`, `anchored_head_missing`, `anchored_head_mismatch`.
+Our S1–S6 lines up one-for-one, except that our S1/S2 evaluate a keyed-digest stand-in instead of
+a COSE signature, and our S5 carries the extra index check described above.
 
 Two things this file learned by being written, both kept in the code as comments:
 

@@ -68,12 +68,20 @@ python d4conformance/verify_order.py
 ```
 
 `chain_head.py` detects truncation and rollback but evaluates in an order of our own invention.
-Bailey's draft does not only name verdicts — it fixes a sequence (receipt seal, anchor seal,
-chain-identifier binding, predecessor continuity, anchor head present, head digests equal) and
-requires the first failure to be reported. This annex runs that sequence and prints which step
-fired first, with one code per step, so that "body altered" (S1) and "store older than its anchor"
-(S6) can be told apart by a consumer that branches on the code. Seven cases, one per step plus
-intact, exit 0 only if every case fails exactly where it must.
+Bailey's draft does not only name verdicts — it fixes a sequence (record signature, anchor or
+registration signature, chain/context identifier binding, predecessor continuity, presence of the
+anchored head index, equality of the anchored head digest) and requires the first failure to be
+reported, with a name per step. This annex runs that sequence and prints which step fired first,
+one code per step, so that "body altered" (S1) and "store older than its anchor" (S6) can be told
+apart by a consumer that branches on the code. Eight cases, one per step plus intact and the
+truncation case, exit 0 only if every case fails exactly where it must.
+
+Reading step 5 as "an anchored head index is present" alone lets tail truncation through: a store
+with its last receipt deleted still carries a head object. So S5 here also requires the head's final
+index to equal the store's last receipt index, and reports `D4-A1-TAIL-TRUNCATED` when it does not.
+That reading is ours, stated as ours; the draft's wording ("presence of the anchored head index")
+is ambiguous enough to be read either way, and we take the reading that closes the attack the draft
+itself spends a section on.
 
 Two boundaries are printed by the tool itself rather than left to be discovered: S1/S2 are
 keyed-digest stand-ins (we ship no signature profile for session receipts, and the annex says
@@ -85,3 +93,4 @@ in a profile that keeps them separable.
 
 Xinghua Zhao (Steven Zhao), independent researcher, ORCID iD 0009-0001-0512-1237,
 individual capacity, no organisation represented — zhaoxinghua06@126.com
+
