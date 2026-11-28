@@ -53,14 +53,25 @@ older than its anchor" (S6) without parsing prose — those two demand different
 | S1 receipt seal | `D4-A4-SEAL-INVALID` | a receipt's seal does not verify over its body bound to the chain id | refuse the receipt: the body was altered after sealing |
 | S2 anchor seal | `D4-A5-ANCHOR-SEAL-INVALID` | the anchor's seal does not verify over the head it claims | refuse the anchor: the claim about the head was altered |
 | S3 chain binding | `D4-A6-CHAIN-BINDING-MISMATCH` | a receipt names a different chain id than the head | refuse the bundle: receipts from two sessions were spliced |
-| S4 predecessor continuity | `D4-A7-PREV-BROKEN` | a receipt's `prev` ≠ the previous receipt's digest | refuse: a receipt was removed or replaced mid-chain |
+| S4 predecessor continuity | `D4-A7-PREV-BROKEN` / `D4-A9-SEQ-NONCONTIGUOUS` | a receipt's `prev` ≠ the previous receipt's digest / every link verifies but `seq` repeats or skips | refuse: a receipt was removed or replaced mid-chain / refuse: a receipt was retyped or duplicated |
 | S5 anchored head present and indexing the last receipt | `D4-A8-ANCHOR-HEAD-ABSENT` / `D4-A1-TAIL-TRUNCATED` | no off-store anchor supplied at all / the head's final index is later than the store's last receipt | do not judge when the anchor is merely absent (missing evidence is not contradiction); refuse when the head indexes a receipt the store no longer holds |
 | S6 head digest equality | `D4-A2-HEAD-MISMATCH` | the anchored head ≠ the store's head | refuse: the whole store was rolled back |
+| S0 structure (ours) | `D4-A10-NO-RECEIPTS` / `D4-A11-HEAD-ABSENT` | the bundle has no receipts / no head object | do not judge: nothing to verify is not the same as passing |
 
 The draft's step names, in its own words: `signature_invalid`, `anchor_signature_invalid`,
 `record_from_other_chain`, `chain_link_broken`, `anchored_head_missing`, `anchored_head_mismatch`.
 Our S1–S6 lines up one-for-one, except that our S1/S2 evaluate a keyed-digest stand-in instead of
-a COSE signature, and our S5 carries the extra index check described above.
+a COSE signature, and our S4/S5 carry one extra check each (contiguity; the head must index the
+store) — both marked ours in the code and in `verify_order.py`'s header.
+
+## The 14-case corpus, and grading someone else's answer
+
+`d4conformance/corpus.py` builds a fixed corpus (`--build`, one directory per case with
+`bundle.json` and `expected.json`), runs our own verifier over it (`--selfcheck`, marked SELF),
+and grades a submission from anyone (`--grade sub.json`). Expectations are pinned in the corpus
+and in `expected.json`; grading never recomputes them from the submission. A missing case is
+reported as missing, never as passed. One hostile input is deliberately absent: duplicate JSON
+member names, which Python's reader cannot see — a case we cannot grade is not a case we claim.
 
 Two things this file learned by being written, both kept in the code as comments:
 

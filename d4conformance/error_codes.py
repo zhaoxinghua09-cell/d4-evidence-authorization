@@ -92,6 +92,18 @@ CODES = {
         "A-8", "annex (informative)",
         "step S5: no off-store anchor is supplied at all",
         "do not judge: absence of the anchor is missing evidence, not a contradiction"),
+    "D4-A9-SEQ-NONCONTIGUOUS": (
+        "A-9", "annex (informative)",
+        "step S4: every prev link verifies but the sequence numbers repeat or skip",
+        "refuse: a receipt was retyped or duplicated; the links cannot witness that"),
+    "D4-A10-NO-RECEIPTS": (
+        "A-10", "annex (informative)",
+        "structure (ours): the bundle carries no receipts at all",
+        "do not judge: there is nothing to verify, which is not the same as passing"),
+    "D4-A11-HEAD-ABSENT": (
+        "A-11", "annex (informative)",
+        "structure (ours): the bundle carries no head object",
+        "do not judge: without a head there is no claim to compare against"),
 }
 
 
@@ -123,7 +135,7 @@ def check(verbose=False):
         if tid not in seen_test.values():
             problems.append("test %s (%s) has no named code" % (tid, req))
     annex_codes = [k for k, v in CODES.items() if v[1] == "annex (informative)"]
-    if len(annex_codes) != 8:
+    if len(annex_codes) != 11:
         problems.append("annex codes changed: %d" % len(annex_codes))
     if problems:
         for p in problems:
@@ -189,3 +201,4 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+

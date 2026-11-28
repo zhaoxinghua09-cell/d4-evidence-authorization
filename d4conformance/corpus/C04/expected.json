@@ -1,0 +1,9 @@
+{
+ "case": "C04",
+ "class": "receipts from two sessions spliced, seal re-made to pass S1",
+ "expected_code": "D4-A6-CHAIN-BINDING-MISMATCH",
+ "expected_first_failure_step": "S3 chain-identifier binding",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "receipt rebound to another chain"
+}

@@ -1,0 +1,9 @@
+{
+ "case": "C08",
+ "class": "whole-store rollback to an earlier genuine snapshot",
+ "expected_code": "D4-A2-HEAD-MISMATCH",
+ "expected_first_failure_step": "S6 anchor head digest equality",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "store older than the anchored head"
+}

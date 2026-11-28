@@ -1,0 +1,60 @@
+{
+ "anchor": {
+  "anchor_seal": "sha256:b0031e6a7a492ccc219e52615b7b161200731ee788878291d4fc992d4154ed86",
+  "digest": "sha256:687ee6ba326ee047ae6b8171c821ba051719d8d3b663f871b5f817082351ed49",
+  "seq": 4
+ },
+ "chain_head": {
+  "anchor_seal": "sha256:b0031e6a7a492ccc219e52615b7b161200731ee788878291d4fc992d4154ed86",
+  "chain_id": "fg-tida/agent-session/demo-1",
+  "digest": "sha256:687ee6ba326ee047ae6b8171c821ba051719d8d3b663f871b5f817082351ed49",
+  "seq": 4
+ },
+ "receipts": [
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:0484c92a1a9a3069ab54cc5bfc7080b486217a9c3e73452ab3b71a5a91d61879",
+   "issued_at": "2026-11-28T00:00:00Z",
+   "prev": null,
+   "seal": "sha256:fbf91bee584a7d50bdc338a1c2010246b507a7e334324f13c282ee9ae1714a25",
+   "seq": 0,
+   "type": "registration"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:51977bf0b87d91ca4270e9543751f03dd6b71978e16398ab61672475c144481f",
+   "issued_at": "2026-11-28T00:01:00Z",
+   "prev": "sha256:0484c92a1a9a3069ab54cc5bfc7080b486217a9c3e73452ab3b71a5a91d61879",
+   "seal": "sha256:db430898fe13510177748992d3ce87100aa30a79835b1f2549f2bed7b0137b7d",
+   "seq": 1,
+   "type": "authorisation"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:537c13f96c9c9389eaab8d17f7af96036c44114074f68acb2f3b3121feb16e6f",
+   "issued_at": "2026-11-28T00:02:00Z",
+   "prev": "sha256:51977bf0b87d91ca4270e9543751f03dd6b71978e16398ab61672475c144481f",
+   "seal": "sha256:62d8797eeafc68f394f0af67c01db78d25d26e743dbf535ea368fc007a9b28a6",
+   "seq": 1,
+   "type": "operation"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:d9a854aa90b1e32ea340d3d5841b319ae966ee5a58001458599e0cf9a134a5ff",
+   "issued_at": "2026-11-28T00:03:00Z",
+   "prev": "sha256:537c13f96c9c9389eaab8d17f7af96036c44114074f68acb2f3b3121feb16e6f",
+   "seal": "sha256:974d10ccfaeacb85a4101eb598c3431bac11a9d43ebde191dfd0ab9b43f472de",
+   "seq": 3,
+   "type": "re-evaluation"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:687ee6ba326ee047ae6b8171c821ba051719d8d3b663f871b5f817082351ed49",
+   "issued_at": "2026-11-28T00:04:00Z",
+   "prev": "sha256:d9a854aa90b1e32ea340d3d5841b319ae966ee5a58001458599e0cf9a134a5ff",
+   "seal": "sha256:ea6e0848150584a97bd4a8ca2041d6cee11517b0abc9b75c09cdf91bafff4630",
+   "seq": 4,
+   "type": "retirement"
+  }
+ ]
+}

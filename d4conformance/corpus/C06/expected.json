@@ -1,0 +1,9 @@
+{
+ "case": "C06",
+ "class": "missing evidence, not contradiction",
+ "expected_code": "D4-A8-ANCHOR-HEAD-ABSENT",
+ "expected_first_failure_step": "S5 anchored head present and indexing the last receipt",
+ "expected_verdict": "INSUFFICIENT_EVIDENCE",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "no off-store anchor"
+}

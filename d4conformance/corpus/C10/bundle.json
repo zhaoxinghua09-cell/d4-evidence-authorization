@@ -1,0 +1,69 @@
+{
+ "anchor": {
+  "anchor_seal": "sha256:7a51e2230643b8382ea74e6013a5c1a203b725dbd6c7c053fd72cf70d597987f",
+  "digest": "sha256:a96c20ea74bd53a40f71f70efef8f672864ed893480a3aec0576c44e07a81928",
+  "seq": 4
+ },
+ "chain_head": {
+  "anchor_seal": "sha256:7a51e2230643b8382ea74e6013a5c1a203b725dbd6c7c053fd72cf70d597987f",
+  "chain_id": "fg-tida/agent-session/demo-1",
+  "digest": "sha256:a96c20ea74bd53a40f71f70efef8f672864ed893480a3aec0576c44e07a81928",
+  "seq": 4
+ },
+ "receipts": [
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:0484c92a1a9a3069ab54cc5bfc7080b486217a9c3e73452ab3b71a5a91d61879",
+   "issued_at": "2026-11-28T00:00:00Z",
+   "prev": null,
+   "seal": "sha256:fbf91bee584a7d50bdc338a1c2010246b507a7e334324f13c282ee9ae1714a25",
+   "seq": 0,
+   "type": "registration"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:51977bf0b87d91ca4270e9543751f03dd6b71978e16398ab61672475c144481f",
+   "issued_at": "2026-11-28T00:01:00Z",
+   "prev": "sha256:0484c92a1a9a3069ab54cc5bfc7080b486217a9c3e73452ab3b71a5a91d61879",
+   "seal": "sha256:db430898fe13510177748992d3ce87100aa30a79835b1f2549f2bed7b0137b7d",
+   "seq": 1,
+   "type": "authorisation"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:2673a411ebbcdaa7bcc1f67b5d06d61cc844a050a2b0f9e931fcc07d9950b2fc",
+   "issued_at": "2026-11-28T00:02:00Z",
+   "prev": "sha256:51977bf0b87d91ca4270e9543751f03dd6b71978e16398ab61672475c144481f",
+   "seal": "sha256:a9e6fa0e3bebbc4b7c2ed9055afb7f789a781aad3a871ef56b883d5ba9bb7971",
+   "seq": 2,
+   "type": "operation"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:4536b85c7450487dc3cd2dc641d691259463de812c638bc4641074953fcc3cfb",
+   "issued_at": "2026-11-28T00:03:00Z",
+   "prev": "sha256:2673a411ebbcdaa7bcc1f67b5d06d61cc844a050a2b0f9e931fcc07d9950b2fc",
+   "seal": "sha256:65f9fe24abd0f3fd73282a77b99ca98803b1195aebcfe4493a633429d5a11322",
+   "seq": 3,
+   "type": "re-evaluation"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:a96c20ea74bd53a40f71f70efef8f672864ed893480a3aec0576c44e07a81928",
+   "issued_at": "2026-11-28T00:04:00Z",
+   "prev": "sha256:4536b85c7450487dc3cd2dc641d691259463de812c638bc4641074953fcc3cfb",
+   "seal": "sha256:5d5f5ab068ed2f284574bd1ea3a8bbc9e106dc4a80dcff0a4df62059bed55470",
+   "seq": 4,
+   "type": "retirement"
+  },
+  {
+   "chain_id": "fg-tida/agent-session/demo-1",
+   "digest": "sha256:412e2f4bea4a48ccd73c6444939397f65e400c7795ece5c6acc77e7233632e78",
+   "issued_at": "2026-11-28T00:06:00Z",
+   "prev": null,
+   "seal": "sha256:3dde87d442bf6d88867e022bc4b9021c74c93756df9bf3f894966f2c1e9a986a",
+   "seq": 5,
+   "type": "settlement"
+  }
+ ]
+}

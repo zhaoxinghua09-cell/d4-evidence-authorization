@@ -1,0 +1,9 @@
+{
+ "case": "C07",
+ "class": "tail truncation",
+ "expected_code": "D4-A1-TAIL-TRUNCATED",
+ "expected_first_failure_step": "S5 anchored head present and indexing the last receipt",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "last receipt deleted, head unchanged"
+}

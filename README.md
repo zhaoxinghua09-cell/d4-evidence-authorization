@@ -26,6 +26,7 @@ group decision.
 | `d4conformance/chain_head.py` | annex experiment: a head commitment that detects tail truncation and whole-store rollback. **Not a D4 requirement** — D4's 32 requirements and 11 tests are unchanged |
 | `d4conformance/error_codes.py` · `d4conformance/ERROR_CODES.md` | named error codes: one stable name per rejection, checked one-to-one against the suite. Informative — adds no requirement |
 | `d4conformance/verify_order.py` | annex experiment: the six verification steps in the order `draft-bailey-scitt-agent-session-receipt-00` fixes, first failure reported. **Not a D4 requirement** |
+| `d4conformance/corpus.py` · `d4conformance/corpus/` | a fixed 14-case hostile-input corpus plus a stateless grader for someone else's answer. **Not a D4 requirement** |
 | `state-space.html` | the two-axis state space, 25 pairs, self-contained |
 | `contribution/src/doc/index.rst` | the same document as a reStructuredText package in the FG-TIDA template layout (entry document; chapters under `chapters/`) |
 
@@ -82,6 +83,26 @@ index to equal the store's last receipt index, and reports `D4-A1-TAIL-TRUNCATED
 That reading is ours, stated as ours; the draft's wording ("presence of the anchored head index")
 is ambiguous enough to be read either way, and we take the reading that closes the attack the draft
 itself spends a section on.
+
+## The corpus, and grading someone else's verifier (informative)
+
+```bash
+python d4conformance/corpus.py --build      # write 14 case directories: bundle.json + expected.json
+python d4conformance/corpus.py --selfcheck  # our own verifier over the corpus, marked SELF
+python d4conformance/corpus.py --grade yours.json
+```
+
+The corpus is data, not code: each case is a bundle on disk with its expectation written down
+beside it, and the expectations are pinned in `corpus.py` and in `expected.json` — grading never
+recomputes them from the submission. Fourteen classes: one intact, one per verification step
+tampered, plus middle deletion, tail insertion, reordering, repeated sequence numbers, an empty
+bundle and a missing head. `--grade` takes `{"C07": {"verdict": "UNTRUSTED", "code": "D4-A1-TAIL-TRUNCATED"}, …}`
+and prints PASS/FAIL per case; a case that is missing is reported as missing, never as passed.
+
+`--selfcheck` prints `SELF 14/14 — this line may not be quoted as independent verification`.
+That is the whole point: a run by the author over the author's corpus is a consistency check,
+not an outside result. One hostile input is deliberately absent — duplicate JSON member names,
+which Python's reader silently collapses; a case we cannot grade is not a case we claim.
 
 Two boundaries are printed by the tool itself rather than left to be discovered: S1/S2 are
 keyed-digest stand-ins (we ship no signature profile for session receipts, and the annex says

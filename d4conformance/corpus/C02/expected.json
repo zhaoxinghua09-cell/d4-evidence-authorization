@@ -1,0 +1,9 @@
+{
+ "case": "C02",
+ "class": "body altered after sealing; S1 must fire before S4",
+ "expected_code": "D4-A4-SEAL-INVALID",
+ "expected_first_failure_step": "S1 receipt seal",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "receipt seal broken and a link broken"
+}

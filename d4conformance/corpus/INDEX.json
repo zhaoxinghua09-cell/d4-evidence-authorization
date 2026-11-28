@@ -1,0 +1,132 @@
+{
+ "cases": [
+  {
+   "case": "C01",
+   "class": "no mutation: every step must pass",
+   "expected_code": null,
+   "expected_first_failure_step": null,
+   "expected_verdict": "TRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "intact bundle"
+  },
+  {
+   "case": "C02",
+   "class": "body altered after sealing; S1 must fire before S4",
+   "expected_code": "D4-A4-SEAL-INVALID",
+   "expected_first_failure_step": "S1 receipt seal",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "receipt seal broken and a link broken"
+  },
+  {
+   "case": "C03",
+   "class": "the claim about the head was altered",
+   "expected_code": "D4-A5-ANCHOR-SEAL-INVALID",
+   "expected_first_failure_step": "S2 anchor seal",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "anchor seal broken"
+  },
+  {
+   "case": "C04",
+   "class": "receipts from two sessions spliced, seal re-made to pass S1",
+   "expected_code": "D4-A6-CHAIN-BINDING-MISMATCH",
+   "expected_first_failure_step": "S3 chain-identifier binding",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "receipt rebound to another chain"
+  },
+  {
+   "case": "C05",
+   "class": "one link replaced",
+   "expected_code": "D4-A7-PREV-BROKEN",
+   "expected_first_failure_step": "S4 predecessor continuity",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "prev link broken, seal re-made"
+  },
+  {
+   "case": "C06",
+   "class": "missing evidence, not contradiction",
+   "expected_code": "D4-A8-ANCHOR-HEAD-ABSENT",
+   "expected_first_failure_step": "S5 anchored head present and indexing the last receipt",
+   "expected_verdict": "INSUFFICIENT_EVIDENCE",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "no off-store anchor"
+  },
+  {
+   "case": "C07",
+   "class": "tail truncation",
+   "expected_code": "D4-A1-TAIL-TRUNCATED",
+   "expected_first_failure_step": "S5 anchored head present and indexing the last receipt",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "last receipt deleted, head unchanged"
+  },
+  {
+   "case": "C08",
+   "class": "whole-store rollback to an earlier genuine snapshot",
+   "expected_code": "D4-A2-HEAD-MISMATCH",
+   "expected_first_failure_step": "S6 anchor head digest equality",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "store older than the anchored head"
+  },
+  {
+   "case": "C09",
+   "class": "middle deletion",
+   "expected_code": "D4-A7-PREV-BROKEN",
+   "expected_first_failure_step": "S4 predecessor continuity",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "middle receipt deleted"
+  },
+  {
+   "case": "C10",
+   "class": "insertion at the tail with no predecessor link",
+   "expected_code": "D4-A7-PREV-BROKEN",
+   "expected_first_failure_step": "S4 predecessor continuity",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "receipt appended at the tail"
+  },
+  {
+   "case": "C11",
+   "class": "reordering",
+   "expected_code": "D4-A7-PREV-BROKEN",
+   "expected_first_failure_step": "S4 predecessor continuity",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "two receipts swapped"
+  },
+  {
+   "case": "C12",
+   "class": "links verify, contiguity does not",
+   "expected_code": "D4-A9-SEQ-NONCONTIGUOUS",
+   "expected_first_failure_step": "S4 predecessor continuity",
+   "expected_verdict": "UNTRUSTED",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "sequence number repeated"
+  },
+  {
+   "case": "C13",
+   "class": "structurally empty; ours, not in the draft",
+   "expected_code": "D4-A10-NO-RECEIPTS",
+   "expected_first_failure_step": "S0 structure (ours, not in the draft)",
+   "expected_verdict": "INSUFFICIENT_EVIDENCE",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "bundle with no receipts"
+  },
+  {
+   "case": "C14",
+   "class": "structurally empty; ours, not in the draft",
+   "expected_code": "D4-A11-HEAD-ABSENT",
+   "expected_first_failure_step": "S0 structure (ours, not in the draft)",
+   "expected_verdict": "INSUFFICIENT_EVIDENCE",
+   "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+   "title": "head object absent"
+  }
+ ],
+ "count": 14,
+ "policy": "fixed bundles, pinned expectations, stateless grading; S1/S2 of our verifier are keyed-digest stand-ins, so this corpus tests ordering and branching, not a signature profile."
+}

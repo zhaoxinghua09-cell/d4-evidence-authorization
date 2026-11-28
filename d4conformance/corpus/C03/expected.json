@@ -1,0 +1,9 @@
+{
+ "case": "C03",
+ "class": "the claim about the head was altered",
+ "expected_code": "D4-A5-ANCHOR-SEAL-INVALID",
+ "expected_first_failure_step": "S2 anchor seal",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "anchor seal broken"
+}

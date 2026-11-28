@@ -1,0 +1,9 @@
+{
+ "case": "C12",
+ "class": "links verify, contiguity does not",
+ "expected_code": "D4-A9-SEQ-NONCONTIGUOUS",
+ "expected_first_failure_step": "S4 predecessor continuity",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "sequence number repeated"
+}

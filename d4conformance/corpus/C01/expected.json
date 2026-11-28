@@ -1,0 +1,9 @@
+{
+ "case": "C01",
+ "class": "no mutation: every step must pass",
+ "expected_code": null,
+ "expected_first_failure_step": null,
+ "expected_verdict": "TRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "intact bundle"
+}

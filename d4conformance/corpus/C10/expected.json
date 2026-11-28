@@ -1,0 +1,9 @@
+{
+ "case": "C10",
+ "class": "insertion at the tail with no predecessor link",
+ "expected_code": "D4-A7-PREV-BROKEN",
+ "expected_first_failure_step": "S4 predecessor continuity",
+ "expected_verdict": "UNTRUSTED",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "receipt appended at the tail"
+}

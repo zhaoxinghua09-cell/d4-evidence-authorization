@@ -1,0 +1,9 @@
+{
+ "case": "C13",
+ "class": "structurally empty; ours, not in the draft",
+ "expected_code": "D4-A10-NO-RECEIPTS",
+ "expected_first_failure_step": "S0 structure (ours, not in the draft)",
+ "expected_verdict": "INSUFFICIENT_EVIDENCE",
+ "note": "expected values are pinned in corpus.py and in this file; grading never recomputes them from a submission",
+ "title": "bundle with no receipts"
+}

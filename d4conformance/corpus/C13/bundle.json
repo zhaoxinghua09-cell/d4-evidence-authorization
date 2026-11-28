@@ -1,0 +1,14 @@
+{
+ "anchor": {
+  "anchor_seal": "sha256:7a51e2230643b8382ea74e6013a5c1a203b725dbd6c7c053fd72cf70d597987f",
+  "digest": "sha256:a96c20ea74bd53a40f71f70efef8f672864ed893480a3aec0576c44e07a81928",
+  "seq": 4
+ },
+ "chain_head": {
+  "anchor_seal": "sha256:7a51e2230643b8382ea74e6013a5c1a203b725dbd6c7c053fd72cf70d597987f",
+  "chain_id": "fg-tida/agent-session/demo-1",
+  "digest": "sha256:a96c20ea74bd53a40f71f70efef8f672864ed893480a3aec0576c44e07a81928",
+  "seq": 4
+ },
+ "receipts": []
+}
