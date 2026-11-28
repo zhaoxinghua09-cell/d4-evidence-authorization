@@ -24,6 +24,7 @@ group decision.
 | `D4_redteam_record.md` | the adversarial pass over it, with what was changed as a result |
 | `d4conformance/conformance.py` | executable conformance suite, 11 tests |
 | `d4conformance/chain_head.py` | annex experiment: a head commitment that detects tail truncation and whole-store rollback. **Not a D4 requirement** — D4's 32 requirements and 11 tests are unchanged |
+| `d4conformance/error_codes.py` · `d4conformance/ERROR_CODES.md` | named error codes: one stable name per rejection, checked one-to-one against the suite. Informative — adds no requirement |
 | `state-space.html` | the two-axis state space, 25 pairs, self-contained |
 | `contribution/src/doc/index.rst` | the same document as a reStructuredText package in the FG-TIDA template layout (entry document; chapters under `chapters/`) |
 
@@ -46,6 +47,18 @@ every remaining signature and internal hash link still verifies. Four cases, fou
 code 0 only if each case produces the verdict it must — including the limit: truncation with a
 rewritten head and no off-store anchor is **not** detectable, and the suite says so instead of
 claiming coverage.
+
+### Named error codes (informative)
+
+```bash
+python d4conformance/error_codes.py
+python d4conformance/error_codes.py --selftest
+```
+
+Prints `ERROR CODES: normative 11 (test coverage 11/11) + informative 3 · unique 14 · unmapped 0`.
+The check goes red if a test has no code, a code names a test that does not exist, a requirement
+id drifts, or a code is not SCREAMING-KEBAB; `--selftest` proves all three mutations are caught.
+A code is either in the output or not — which is the point of having codes at all.
 
 ## Contact
 

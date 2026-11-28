@@ -1,0 +1,50 @@
+# Named error codes (informative annex)
+
+**Not a requirement.** The 32 requirements in `SPEC.md` and the 11 conformance tests in
+`d4conformance/conformance.py` are unchanged by this file. What this file adds is a stable
+name for each rejection, so a consumer can branch on a code instead of parsing prose, and so
+that a later edit to the suite cannot silently drop a code.
+
+Check it against the suite (one-to-one in both directions, no drift):
+
+```
+python d4conformance/error_codes.py
+python d4conformance/error_codes.py --selftest   # prove the check can go red
+```
+
+Expected: `ERROR CODES: normative 11 (test coverage 11/11) + informative 3 · unique 14 · unmapped 0`
+
+## Normative codes — one per conformance test
+
+| Code | Test | Requirement | Fires when | What a consumer must do |
+|---|---|---|---|---|
+| `D4-T1-PAIR-COLLAPSED` | T-1 | R-6.1.2 | one confidence value is reported instead of the evidence state and the authority state separately | refuse: two judgements were merged, so neither can be audited |
+| `D4-T2-CONTRADICTED-AS-ABSENT` | T-2 | R-7.2.3 | evidence that exists and conflicts is reported as if no evidence was produced | refuse: contradiction is information, absence is not |
+| `D4-T3-METHOD-UNNAMED` | T-3 | R-7.2.2 | an evidence state is asserted without the method by which it was checked | treat as `declared`, not `verified` |
+| `D4-T4-UNREACHABLE-AS-PERMIT` | T-4 | R-7.4.2 | a record that could not be reached is read as permitting the act | treat as unknown — unknown does not permit |
+| `D4-T5-UNREACHABLE-INDISTINGUISHABLE` | T-5 | R-7.4.3 | the record looks the same whether or not it was reachable | refuse: the decision cannot be attributed |
+| `D4-T6-VERSION-ABSENT` | T-6 | R-7.5.1 | the consulted version is a constant or missing | refuse: a decision whose input version is unknown is not reproducible |
+| `D4-T7-CHANGE-EVENT-ONLY` | T-7 | R-7.5.3 | a change propagates as an event only and never reaches the record | refuse: a consumer that missed the event still sees the old state as current |
+| `D4-T8-PRIOR-OVERWRITTEN` | T-8 | R-7.6.3 | prior values are overwritten and cannot be recovered | refuse: the change cannot be shown to have happened |
+| `D4-T9-SEGMENT-LOST` | T-9 | R-7.7.2 | only the first segment of a multi-segment act is recorded | refuse: the act's extent is unknown, its evidence is partial |
+| `D4-T10-EVIDENCE-CONFERS-AUTHORITY` | T-10 | R-7.3.4 | evidence arriving later is allowed to confer authority by itself | refuse: authority must trace to a conferral, not to a finding |
+| `D4-T11-LAPSED-AS-CURRENT` | T-11 | R-7.1.3 | a determination past its validity bound is still reported as current | refuse: lapsed is its own state |
+
+## Annex codes — the chain-head experiment, informative only
+
+| Code | Case | Fires when | What a consumer must do |
+|---|---|---|---|
+| `D4-A1-TAIL-TRUNCATED` | A-1 | last receipts of the chain are missing while the head is unchanged | refuse: the record was shortened after the fact |
+| `D4-A2-HEAD-MISMATCH` | A-2 | the store matches an older snapshot than the anchored head | refuse: the whole store was rolled back |
+| `D4-A3-ANCHOR-MISSING` | A-3 | a head disagrees with its own chain and there is no off-store anchor | refuse to judge: without an external anchor this case is not detectable — saying so is the honest answer |
+
+The annex codes are not D4 requirements; they belong to `d4conformance/chain_head.py`, which
+says the same thing in its own output.
+
+## Why a code and not a sentence
+
+A suite that only prints prose can be "passed" by a reader who quotes the first clause. A code
+is either present in the output or not. That is also why `error_codes.py` refuses to pass when a
+test has no code, when a code points at a test that does not exist, when the requirement id has
+drifted, or when the spelling is not SCREAMING-KEBAB — and `--selftest` proves each of those
+three failures is caught.
