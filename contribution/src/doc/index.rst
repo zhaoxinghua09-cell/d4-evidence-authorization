@@ -11,33 +11,25 @@ Reported evidence and the authority behind an action are routinely collapsed int
 History
 -------
 
-.. list-table::
-    :header-rows: 1
-    :widths: 10 44 12 17 17
-
-    * - Version
-      - Document
-      - Approval
-      - Focus Group
-      - Working Group
-    * - 0.1.0
-      - Evidence Quality and Authorization Validity: Requirements fo...
-      - —
-      - TIDA
-      - WG2 (IBEA)
-
-   * - 0.2
-     - Evidence Quality and Authorization Validity: Requirements for Keeping Two Axes Apart
-     - —
-     - TIDA
-     - WG2 (IBEA)
-
-   * - 0.3
-     - Evidence Quality and Authorization Validity: Requirements for Keeping Two Axes Apart
-     - —
-     - TIDA
-     - WG2 (IBEA)
-
++---------+--------------------------------------------+----------+-------------+---------------+
+| Version | Document                                   | Approval | Focus Group | Working Group |
++=========+============================================+==========+=============+===============+
+| 0.1.0   | Evidence Quality and Authorization         | —        | TIDA        | WG2 (IBEA)    |
+|         | Validity: Requirements for Keeping Two     |          |             |               |
+|         | Axes Apart                                 |          |             |               |
++---------+--------------------------------------------+----------+-------------+---------------+
+| 0.2     | Evidence Quality and Authorization         | —        | TIDA        | WG2 (IBEA)    |
+|         | Validity: Requirements for Keeping Two     |          |             |               |
+|         | Axes Apart                                 |          |             |               |
++---------+--------------------------------------------+----------+-------------+---------------+
+| 0.3     | Evidence Quality and Authorization         | —        | TIDA        | WG2 (IBEA)    |
+|         | Validity: Requirements for Keeping Two     |          |             |               |
+|         | Axes Apart                                 |          |             |               |
++---------+--------------------------------------------+----------+-------------+---------------+
+| 0.4     | Evidence Quality and Authorization         | —        | TIDA        | WG2 (IBEA)    |
+|         | Validity: Requirements for Keeping Two     |          |             |               |
+|         | Axes Apart                                 |          |             |               |
++---------+--------------------------------------------+----------+-------------+---------------+
 Authors
 -------
 
@@ -73,7 +65,7 @@ stage in the companion contribution *A Trust Lifecycle Framework for
 Agentic AI: Stage Evidence Criteria* (FG-TIDA-WG1-004), which defers to
 this document for the value sets of both axes.
 
-DataTracker record: FG-TIDA-WG2-004, Version 0.3, State Submitted. Version history is recorded in the History table above.
+DataTracker record: FG-TIDA-WG2-004, Version 0.4, State Submitted. Version history is recorded in the History table above.
 
 Note
 ----
