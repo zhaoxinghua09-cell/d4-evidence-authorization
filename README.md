@@ -27,6 +27,7 @@ group decision.
 | `d4conformance/error_codes.py` · `d4conformance/ERROR_CODES.md` | named error codes: one stable name per rejection, checked one-to-one against the suite. Informative — adds no requirement |
 | `d4conformance/verify_order.py` | annex experiment: the six verification steps in the order `draft-bailey-scitt-agent-session-receipt-00` fixes, first failure reported. **Not a D4 requirement** |
 | `d4conformance/corpus.py` · `d4conformance/corpus/` | a fixed 14-case hostile-input corpus plus a stateless grader for someone else's answer. **Not a D4 requirement** |
+| `d4conformance/wire.py` · `d4conformance/wire.mjs` · `d4conformance/WIRE_FORMAT.md` · `d4conformance/wire_vectors/` | annex experiment: a wire format for a receipt — JCS canonical bytes, COSE_Sign1 envelope, Ed25519 — 8 vectors, read by two independent implementations. **Not a D4 requirement** |
 | `state-space.html` | the two-axis state space, 25 pairs, self-contained |
 | `contribution/src/doc/index.rst` | the same document as a reStructuredText package in the FG-TIDA template layout (entry document; chapters under `chapters/`) |
 
@@ -109,6 +110,24 @@ keyed-digest stand-ins (we ship no signature profile for session receipts, and t
 so), and the S3 case re-seals deliberately, because in a stand-in where the seal covers the
 chain id a plain rebind is caught at S1 and S3 would never fire — the steps are only separable
 in a profile that keeps them separable.
+
+## The wire format, and a second language reading it (informative)
+
+```bash
+python d4conformance/wire.py            # 8 vectors, 8/8
+node   d4conformance/wire.mjs           # the same vectors, JS 8/8
+python d4conformance/wire.py --emit-vectors
+```
+
+Everything above is JSON on disk; nothing said what a receipt looks like when it leaves the
+machine. `WIRE_FORMAT.md` fixes it: canonical form is RFC 8785 (JCS) over the receipt object,
+envelope is COSE_Sign1 (RFC 9052) with algorithm `-8` (EdDSA, RFC 9053) and Ed25519 keys, the
+payload is the JCS bytes themselves, so a verifier that re-canonicalises and compares catches a
+signer that signed something non-canonical. Eight vectors: minimal, key-order permutation,
+non-ASCII, nested, float (refused), duplicate member name (refused), payload edited after signing,
+and valid signature over pretty-printed bytes. The JavaScript reader is written independently
+against the same vectors and agrees 8/8; Rust is not installed on this machine, so
+three-language agreement is **not** claimed, and both programs print that sentence.
 
 ## Contact
 

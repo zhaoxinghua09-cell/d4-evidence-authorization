@@ -1,0 +1,73 @@
+{
+ "generated_by": "d4conformance/wire.py",
+ "vectors": [
+  {
+   "name": "01-minimal",
+   "note": "smallest well-formed receipt",
+   "expect": "accept",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "cose_signed": "hFgxogEnBFgrVThOendYWEFkeEZPbGQzdER0aDdaV1pkTEg3V2ZOTzNqUTRlc21vZUFQOFhteyJjaGFpbl9pZCI6InVybjpleGFtcGxlOmQ0OjAwNDIiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTI4VDEyOjAwOjAwWiIsInByZXYiOm51bGwsInNlcSI6MCwidmVyZGljdCI6InRydXN0ZWQifVhA_E-zN96xggKBKwSJ7rBkUn1_n1nsYbjF0SVqSAxSjUxPKFsFvUJBSsE6E4aJ7hGDXxaEjj94QPCVhHwKWGAvA6A",
+   "payload_sha256": "0a5c73c2dd896e6a23d268a48e3171357862a4c3ca624eb79edff64b0500b3a0",
+   "verdict": "accept"
+  },
+  {
+   "name": "02-key-order",
+   "note": "same members in reverse order must canonicalise to the same bytes",
+   "expect": "accept",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "cose_signed": "hFgxogEnBFgrVThOendYWEFkeEZPbGQzdER0aDdaV1pkTEg3V2ZOTzNqUTRlc21vZUFQOFhteyJjaGFpbl9pZCI6InVybjpleGFtcGxlOmQ0OjAwNDIiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTI4VDEyOjAwOjAwWiIsInByZXYiOm51bGwsInNlcSI6MCwidmVyZGljdCI6InRydXN0ZWQifVhA_E-zN96xggKBKwSJ7rBkUn1_n1nsYbjF0SVqSAxSjUxPKFsFvUJBSsE6E4aJ7hGDXxaEjj94QPCVhHwKWGAvA6A",
+   "payload_sha256": "0a5c73c2dd896e6a23d268a48e3171357862a4c3ca624eb79edff64b0500b3a0",
+   "verdict": "accept"
+  },
+  {
+   "name": "03-non-ascii",
+   "note": "non-ASCII values survive JCS unchanged (UTF-8, no \\u escapes)",
+   "expect": "accept",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "cose_signed": "hFgxogEnBFgrVThOendYWEFkeEZPbGQzdER0aDdaV1pkTEg3V2ZOTzNqUTRlc21vZUFQOFiYeyJjaGFpbl9pZCI6InVybjpleGFtcGxlOmQ0OjAwNDIiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTI4VDEyOjAwOjAwWiIsIm5vdGUiOiLlkIzmhI8gLyBhZ3JlZWQg4oCUIMO8bsOvY29kZSDinJMiLCJwcmV2IjpudWxsLCJzZXEiOjEsInZlcmRpY3QiOiJ0cnVzdGVkIn1YQC1DRkDU4JQse2CXiaji9b1CqWONInArYvyn6a17_lO6r1oOplr2pMyPKCm7tzUv3P1TtKKwbpO2XVCH6bJsKACg",
+   "payload_sha256": "5aa4f642833849bb2f21d9f15b76553c00c8173735f76eb71fdd8fb82b5c5217",
+   "verdict": "accept"
+  },
+  {
+   "name": "04-nested",
+   "note": "nested objects and arrays canonicalise too",
+   "expect": "accept",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "cose_signed": "hFgxogEnBFgrVThOendYWEFkeEZPbGQzdER0aDdaV1pkTEg3V2ZOTzNqUTRlc21vZUFQOFioeyJhbmNob3IiOnsiaGVhZCI6InNoYTI1NjphYSIsInNlcSI6OX0sImNoYWluX2lkIjoidXJuOmV4YW1wbGU6ZDQ6MDA0MiIsImlzc3VlZF9hdCI6IjIwMjYtMTEtMjhUMTI6MDA6MDBaIiwicHJldiI6bnVsbCwic2VxIjoyLCJ0YWdzIjpbImEiLCJiIl0sInZlcmRpY3QiOiJ1bmV2YWx1YXRlZCJ9WECdAsxo8ezN9_HprtxNBBP43w8Gt2Tfz1YYgj0Sdyr4jn4ktDtoDHH4d7ME_6BE1oO2850bNHuJfVmpb5ySrFIPoA",
+   "payload_sha256": "ce0b9706b83dee94b4fdec69dfb80e102b850a085a266510dedafd8001a21c9c",
+   "verdict": "accept"
+  },
+  {
+   "name": "05-float",
+   "note": "JCS forbids floats; a receipt carrying one must be refused, not rounded",
+   "expect": "reject-float",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "raw_text": "{\"chain_id\": \"urn:example:d4:0042\", \"seq\": 3, \"prev\": null, \"verdict\": \"trusted\", \"issued_at\": \"2026-11-28T12:00:00Z\", \"weight\": 0.5}",
+   "verdict": "reject-float"
+  },
+  {
+   "name": "06-duplicate-name",
+   "note": "duplicate member names are refused rather than last-wins",
+   "expect": "reject-duplicate",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "raw_text": "{\"seq\":1,\"seq\":2,\"verdict\":\"trusted\"}",
+   "verdict": "reject-duplicate"
+  },
+  {
+   "name": "07-tampered-payload",
+   "note": "one byte changed after signing",
+   "expect": "signature-invalid",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "cose_signed": "hFgxogEnBFgrVThOendYWEFkeEZPbGQzdER0aDdaV1pkTEg3V2ZOTzNqUTRlc21vZUFQOFhveyJjaGFpbl9pZCI6InVybjpleGFtcGxlOmQ0OjAwNDIiLCJpc3N1ZWRfYXQiOiIyMDI2LTExLTI4VDEyOjAwOjAwWiIsInByZXYiOm51bGwsInNlcSI6MCwidmVyZGljdCI6InVudHJ1c3RlZCJ9WED8T7M33rGCAoErBInusGRSfX-fWexhuMXRJWpIDFKNTE8oWwW9QkFKwToThonuEYNfFoSOP3hA8JWEfApYYC8DoA",
+   "verdict": "reject:signature-invalid"
+  },
+  {
+   "name": "08-non-canonical-signing",
+   "note": "signature valid, but payload is pretty-printed, so canonical form is violated",
+   "expect": "payload-not-canonical",
+   "public_key": "U8NzwXXAdxFOld3tDth7ZWZdLH7WfNO3jQ4esmoeAP8",
+   "cose_signed": "hFgxogEnBFgrVThOendYWEFkeEZPbGQzdER0aDdaV1pkTEg3V2ZOTzNqUTRlc21vZUFQOFiCewogICJjaGFpbl9pZCI6ICJ1cm46ZXhhbXBsZTpkNDowMDQyIiwKICAic2VxIjogMCwKICAicHJldiI6IG51bGwsCiAgInZlcmRpY3QiOiAidHJ1c3RlZCIsCiAgImlzc3VlZF9hdCI6ICIyMDI2LTExLTI4VDEyOjAwOjAwWiIKfVhA1cdZ1nhpfV6gWaZg4DHhiaXsW_hBAl9OWsKd56W7kSssWq6i_JQu6YdD0wce9sfb6MaSkP_1cDl_H8ntG-mYC6A",
+   "verdict": "reject:payload-not-canonical"
+  }
+ ]
+}
