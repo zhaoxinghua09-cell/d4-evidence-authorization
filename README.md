@@ -23,6 +23,7 @@ group decision.
 | `SPEC.md` | the specification (32 numbered requirements) |
 | `D4_redteam_record.md` | the adversarial pass over it, with what was changed as a result |
 | `d4conformance/conformance.py` | executable conformance suite, 11 tests |
+| `d4conformance/chain_head.py` | annex experiment: a head commitment that detects tail truncation and whole-store rollback. **Not a D4 requirement** — D4's 32 requirements and 11 tests are unchanged |
 | `state-space.html` | the two-axis state space, 25 pairs, self-contained |
 | `contribution/src/doc/index.rst` | the same document as a reStructuredText package in the FG-TIDA template layout (entry document; chapters under `chapters/`) |
 
@@ -31,6 +32,20 @@ group decision.
 ```bash
 python d4conformance/conformance.py
 ```
+
+### Annex: what our receipts did not cover
+
+```bash
+python d4conformance/chain_head.py
+```
+
+Reads as an answer to `draft-bailey-scitt-agent-session-receipt-00` (2026-10-25), which states
+the problem we had left open: an adversary with write access to the store but no signing key
+cannot forge a record, yet can delete trailing records or restore an older genuine snapshot, and
+every remaining signature and internal hash link still verifies. Four cases, four verdicts, exit
+code 0 only if each case produces the verdict it must — including the limit: truncation with a
+rewritten head and no off-store anchor is **not** detectable, and the suite says so instead of
+claiming coverage.
 
 ## Contact
 
