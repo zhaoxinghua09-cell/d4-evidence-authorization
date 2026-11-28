@@ -71,6 +71,27 @@ CODES = {
         "A-3", "annex (informative)",
         "a head that disagrees with its own chain, with no off-store anchor to settle which is right",
         "refuse to judge: without an external anchor this case is not detectable, and saying so is the honest answer"),
+    # informative: the ordered-verifier annex (not a D4 requirement)
+    "D4-A4-SEAL-INVALID": (
+        "A-4", "annex (informative)",
+        "step S1: a receipt's seal does not verify over its own body bound to the chain identifier",
+        "refuse the receipt: the body was altered after it was sealed"),
+    "D4-A5-ANCHOR-SEAL-INVALID": (
+        "A-5", "annex (informative)",
+        "step S2: the anchor's seal does not verify over the head it claims",
+        "refuse the anchor: the claim about the head was altered"),
+    "D4-A6-CHAIN-BINDING-MISMATCH": (
+        "A-6", "annex (informative)",
+        "step S3: a receipt names a different chain identifier than the head",
+        "refuse the bundle: receipts from two sessions were spliced"),
+    "D4-A7-PREV-BROKEN": (
+        "A-7", "annex (informative)",
+        "step S4: a receipt's predecessor digest does not equal the previous receipt's digest",
+        "refuse: a receipt was removed or replaced in the middle"),
+    "D4-A8-ANCHOR-HEAD-ABSENT": (
+        "A-8", "annex (informative)",
+        "step S5: no off-store anchor is supplied at all",
+        "do not judge: absence of the anchor is missing evidence, not a contradiction"),
 }
 
 
@@ -102,7 +123,7 @@ def check(verbose=False):
         if tid not in seen_test.values():
             problems.append("test %s (%s) has no named code" % (tid, req))
     annex_codes = [k for k, v in CODES.items() if v[1] == "annex (informative)"]
-    if len(annex_codes) != 3:
+    if len(annex_codes) != 8:
         problems.append("annex codes changed: %d" % len(annex_codes))
     if problems:
         for p in problems:

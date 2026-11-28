@@ -41,6 +41,32 @@ Expected: `ERROR CODES: normative 11 (test coverage 11/11) + informative 3 · un
 The annex codes are not D4 requirements; they belong to `d4conformance/chain_head.py`, which
 says the same thing in its own output.
 
+## Annex codes — the ordered verifier, informative only
+
+`d4conformance/verify_order.py` evaluates the six steps in the order
+`draft-bailey-scitt-agent-session-receipt-00` fixes, and reports **which step failed first**.
+Each step has one code, so a consumer can tell "the body was altered" (S1) from "the store is
+older than its anchor" (S6) without parsing prose — those two demand different responses.
+
+| Step | Code | Fires when | What a consumer must do |
+|---|---|---|---|
+| S1 receipt seal | `D4-A4-SEAL-INVALID` | a receipt's seal does not verify over its body bound to the chain id | refuse the receipt: the body was altered after sealing |
+| S2 anchor seal | `D4-A5-ANCHOR-SEAL-INVALID` | the anchor's seal does not verify over the head it claims | refuse the anchor: the claim about the head was altered |
+| S3 chain binding | `D4-A6-CHAIN-BINDING-MISMATCH` | a receipt names a different chain id than the head | refuse the bundle: receipts from two sessions were spliced |
+| S4 predecessor continuity | `D4-A7-PREV-BROKEN` | a receipt's `prev` ≠ the previous receipt's digest | refuse: a receipt was removed or replaced mid-chain |
+| S5 anchor head present | `D4-A8-ANCHOR-HEAD-ABSENT` | no off-store anchor supplied at all | do not judge: missing evidence is not contradiction |
+| S6 head digest equality | `D4-A2-HEAD-MISMATCH` | the anchored head ≠ the store's head | refuse: the whole store was rolled back |
+
+Two things this file learned by being written, both kept in the code as comments:
+
+- In a stand-in where the seal covers the chain id, a rebind is caught at S1 and S3 never fires. A real
+  profile separates them; the S3 case therefore re-seals deliberately against the head's chain id so
+  that S3 itself can be shown firing. The order can only be tested if each step is separable.
+- S1/S2 here are keyed-digest stand-ins, not a signature scheme. We ship no signature profile for
+  session receipts, and this annex does not pretend otherwise. What is demonstrated is the ordering
+  and the branching, not a crypto choice.
+
+
 ## Why a code and not a sentence
 
 A suite that only prints prose can be "passed" by a reader who quotes the first clause. A code

@@ -25,6 +25,7 @@ group decision.
 | `d4conformance/conformance.py` | executable conformance suite, 11 tests |
 | `d4conformance/chain_head.py` | annex experiment: a head commitment that detects tail truncation and whole-store rollback. **Not a D4 requirement** — D4's 32 requirements and 11 tests are unchanged |
 | `d4conformance/error_codes.py` · `d4conformance/ERROR_CODES.md` | named error codes: one stable name per rejection, checked one-to-one against the suite. Informative — adds no requirement |
+| `d4conformance/verify_order.py` | annex experiment: the six verification steps in the order `draft-bailey-scitt-agent-session-receipt-00` fixes, first failure reported. **Not a D4 requirement** |
 | `state-space.html` | the two-axis state space, 25 pairs, self-contained |
 | `contribution/src/doc/index.rst` | the same document as a reStructuredText package in the FG-TIDA template layout (entry document; chapters under `chapters/`) |
 
@@ -55,10 +56,30 @@ python d4conformance/error_codes.py
 python d4conformance/error_codes.py --selftest
 ```
 
-Prints `ERROR CODES: normative 11 (test coverage 11/11) + informative 3 · unique 14 · unmapped 0`.
+Prints `ERROR CODES: normative 11 (test coverage 11/11) + informative 8 · unique 19 · unmapped 0`.
 The check goes red if a test has no code, a code names a test that does not exist, a requirement
 id drifts, or a code is not SCREAMING-KEBAB; `--selftest` proves all three mutations are caught.
 A code is either in the output or not — which is the point of having codes at all.
+
+### The six steps, in the order the draft fixes (informative)
+
+```bash
+python d4conformance/verify_order.py
+```
+
+`chain_head.py` detects truncation and rollback but evaluates in an order of our own invention.
+Bailey's draft does not only name verdicts — it fixes a sequence (receipt seal, anchor seal,
+chain-identifier binding, predecessor continuity, anchor head present, head digests equal) and
+requires the first failure to be reported. This annex runs that sequence and prints which step
+fired first, with one code per step, so that "body altered" (S1) and "store older than its anchor"
+(S6) can be told apart by a consumer that branches on the code. Seven cases, one per step plus
+intact, exit 0 only if every case fails exactly where it must.
+
+Two boundaries are printed by the tool itself rather than left to be discovered: S1/S2 are
+keyed-digest stand-ins (we ship no signature profile for session receipts, and the annex says
+so), and the S3 case re-seals deliberately, because in a stand-in where the seal covers the
+chain id a plain rebind is caught at S1 and S3 would never fire — the steps are only separable
+in a profile that keeps them separable.
 
 ## Contact
 
