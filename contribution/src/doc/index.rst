@@ -1,9 +1,7 @@
 .. _chapter-overview:
 
-Title
-=====
-
 Evidence Quality and Authorization Validity: Requirements for Keeping Two Axes Apart
+==========================================================================================
 
 Abstract
 --------
@@ -19,14 +17,20 @@ History
 
     * - Version
       - Document
-      - Date
+      - Approval
       - Focus Group
       - Working Group
     * - 0.1.0
       - Evidence Quality and Authorization Validity: Requirements fo...
-      - 2026-11-10
+      - —
       - TIDA
       - WG2 (IBEA)
+
+   * - 0.2
+     - Evidence Quality and Authorization Validity: Requirements for Keeping Two Axes Apart
+     - —
+     - TIDA
+     - WG2 (IBEA)
 
 Authors
 -------
@@ -40,7 +44,7 @@ Authors
       - Contact
     * - Steven Zhao
       - Independent expert (individual participant), ORCID 0009-0001-0512-1237
-      - zhaoxinghua06@126.com
+      - zhaoxinghua07@126.com
 
 Keywords
 --------
@@ -64,6 +68,14 @@ Agentic AI: Stage Evidence Criteria* (FG-TIDA-WG1-004), which defers to
 this document for the value sets of both axes.
 
 DataTracker record: FG-TIDA-WG2-006..
+
+Note
+----
+
+This document is an individual contribution submitted to FG-TIDA Working Group 2. Nothing in this document records a working-group position or an approval.
+
+Contents
+--------
 
 .. toctree::
     :maxdepth: 3
