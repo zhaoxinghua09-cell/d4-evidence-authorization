@@ -13,7 +13,7 @@ History
 
 .. list-table::
     :header-rows: 1
-    :widths: 12 34 14 12 22
+    :widths: 10 44 12 17 17
 
     * - Version
       - Document
@@ -27,6 +27,12 @@ History
       - WG2 (IBEA)
 
    * - 0.2
+     - Evidence Quality and Authorization Validity: Requirements for Keeping Two Axes Apart
+     - —
+     - TIDA
+     - WG2 (IBEA)
+
+   * - 0.3
      - Evidence Quality and Authorization Validity: Requirements for Keeping Two Axes Apart
      - —
      - TIDA
@@ -67,20 +73,17 @@ stage in the companion contribution *A Trust Lifecycle Framework for
 Agentic AI: Stage Evidence Criteria* (FG-TIDA-WG1-004), which defers to
 this document for the value sets of both axes.
 
-DataTracker record: FG-TIDA-WG2-006..
+DataTracker record: FG-TIDA-WG2-004, Version 0.3, State Submitted. Version history is recorded in the History table above.
 
 Note
 ----
 
 This document is an individual contribution submitted to FG-TIDA Working Group 2. Nothing in this document records a working-group position or an approval.
 
-Contents
---------
-
 .. toctree::
     :maxdepth: 3
+    :caption: Contents
     :numbered:
-    :hidden:
 
     chapters/01_scope
     chapters/02_precedent
