@@ -71,3 +71,5 @@ but `-8`; those are one annex each, not a sentence each.
   are not independent of us in the sense that matters — they were chosen by us.
 - The test keys are published as test keys. Using them for anything real would be a mistake
   the format cannot prevent.
+
+> Dependencies: `pip install -r d4conformance/requirements.txt` (cbor2, cryptography, jcs). Declared after an external run hit `ModuleNotFoundError: cbor2` and correctly reported it as a harness gap, not as a disagreement between implementations (2026-11-29).
