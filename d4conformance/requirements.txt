@@ -1,0 +1,6 @@
+# d4conformance/wire.py needs these three; without them the suite cannot run.
+# An external runner hit ModuleNotFoundError on cbor2 and reported it as a harness gap
+# rather than a disagreement (2026-11-29).
+cbor2
+cryptography
+jcs
