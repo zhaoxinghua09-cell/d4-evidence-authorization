@@ -75,6 +75,8 @@ function strictParse(text) {
     if (c === '-' || (c >= '0' && c <= '9')) {
       let s = ''; while (i < text.length && /[-+0-9.eE]/.test(text[i])) { s += text[i]; i++; }
       if (s.includes('.') || s.includes('e') || s.includes('E')) fail('reject-float:' + s);
+      if (/^-?0[0-9]/.test(s)) fail('reject-leading-zero:' + s);
+      const bi = BigInt(s); if (bi > 9007199254740991n || bi < -9007199254740991n) fail('reject-unsafe-integer:' + s);
       return Number(s);
     }
     if (text.startsWith('null', i)) { i += 4; return null; }
@@ -90,8 +92,9 @@ function strictParse(text) {
 // ---------------------------------------------------------------- JCS (RFC 8785 subset)
 function jcs(value) {
   if (value === null) return 'null';
+  if (typeof value === 'boolean') return value ? 'true' : 'false';
   if (typeof value === 'number') {
-    if (!Number.isInteger(value)) throw new Error('float in payload');
+    if (!Number.isSafeInteger(value)) throw new Error('unsafe integer in payload');
     return String(value);
   }
   if (typeof value === 'string') return JSON.stringify(value);
