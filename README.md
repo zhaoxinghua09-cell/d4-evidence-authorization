@@ -1,5 +1,7 @@
 # D4 — Evidence Quality and Authorization Validity
 
+> **复跑入口 / Rerun entry**: [SynomosAI/open-review-bench · START.md](https://github.com/SynomosAI/open-review-bench/blob/main/START.md) — 十分钟检查环境、跑出回执、三个环境下的 acceptance 数字（65/61/60），以及台子**不主张什么**。
+
 A Technical Specification stating requirements for reporting evidence quality and
 authorization validity as two axes that must be kept apart, so that "evidence absent"
 and "evidence found wrong" are never confused, and a revoked authority is never read
