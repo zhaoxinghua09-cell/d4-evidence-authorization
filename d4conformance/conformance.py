@@ -2,13 +2,13 @@
 """Conformance suite for D4: evidence quality and authorization validity.
 
 A specification whose requirements cannot be executed is a proposal, not a
-specification. This suite implements the nine tests of D4 §6, and for each one
+specification. This suite implements the eleven tests of D4 §6, and for each one
 supplies a deliberately non-conforming implementation so that the test has been
 observed to fail. A test that has never rejected anything establishes nothing.
 
 Layout:
   pair.py                 the reference model (a conforming implementation)
-  nonconforming.py        nine defects, one per test, selected by name
+  nonconforming.py        eleven defects, one per test, selected by name
   conformance.py          runner: every test must PASS on the reference model
                           and FAIL on its non-conforming variant
 
